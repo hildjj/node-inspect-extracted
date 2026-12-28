@@ -134,6 +134,8 @@ Run `pnpm install` and `pnpm test` to build and test the package.
 
 ### Reviewing Node.js changes
 
+`pnpm check` runs [@cto.af/sync-extracted](https://www.npmjs.com/package/@cto.af/sync-extracted)
+and requires Node.js 22.12.0 or newer and Git.
 The checker reads a local Node.js checkout with the history referenced by
 `tools/lastExtract.js`. It defaults to `../../track/node` relative to this
 package. For a sibling checkout, set `NODE_SOURCE` to its absolute path.

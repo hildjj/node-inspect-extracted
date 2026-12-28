@@ -22,7 +22,7 @@
     "index.mjs"
   ],
   "scripts": {
-    "check": "node tools/check",
+    "check": "sync-extracted",
     "lint": "eslint . && diff -q types/util.d.mts types/util.d.ts",
     "build": "webpack",
     "prepack": "npm run build",
@@ -60,6 +60,7 @@
     "@babel/plugin-syntax-import-defer": "^8.1.5",
     "@babel/plugin-syntax-import-source": "^8.1.5",
     "@babel/preset-env": "^8.1.5",
+    "@cto.af/sync-extracted": "^0.0.0",
     "@eslint/js": "^10.0.1",
     "@eslint/markdown": "^9.1.0",
     "@stylistic/eslint-plugin": "^6.1.0",
