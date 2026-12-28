@@ -130,19 +130,36 @@ inspect({ a: 1 }, {
 
 ## Developing
 
-Check out NodeJS and this package next to one another:
+Run `pnpm install` and `pnpm test` to build and test the package.
 
-    git clone https://github.com/hildjj/node-inspect-extracted.git
-    git clone https://github.com/nodejs/node.git
-    cd node-inspect-extracted
-    npm install -g pnpm
-    pnpm install
+### Reviewing Node.js changes
 
-- `npm start` to build, run all tests and start an auto-refreshing web server
-   to watch coverage change.
-- `npm run check` to see if there have been any changes to node that need to be integrated.
-- `npm run check -- -d` to see the diffs with node
-- `npm run check -- -u` to indicate that we have merged the current changes
+The checker reads a local Node.js checkout with the history referenced by
+`tools/lastExtract.js`. It defaults to `../../track/node` relative to this
+package. For a sibling checkout, set `NODE_SOURCE` to its absolute path.
+
+1. Run `pnpm check` to list changed upstream files. Use `pnpm check --diff`
+   to see the original Node.js changes.
+2. Run `pnpm check --review` to preview how those changes would affect this
+   package. Git merges each local file with the upstream working copy using
+   the recorded upstream revision as the common ancestor. The preview shows
+   the diff against your local file and leaves both checkouts unchanged.
+3. Run `pnpm check --apply src/inspect.js` to write a proposed merge.
+   Commit or stash edits to affected files first. The checker checks all
+   destinations before writing and leaves the results unstaged. Conflicts
+   appear inline with local, base and upstream sections, in that order.
+4. Resolve conflicts, inspect `git diff`, and run `pnpm test` and `pnpm lint`.
+   Check browser and older Node compatibility even for clean merges.
+5. Run `pnpm check --update src/inspect.js` to acknowledge the reviewed
+   upstream revision. This is a manual sign-off. It requires committed
+   upstream contents and does not verify that you accepted every change.
+   Review and commit the manifest alongside your edits.
+
+All modes accept one or more exact local or upstream paths. Omitting paths
+selects the entire manifest. Entries without a local mapping are available
+through `--diff` and skipped during merges. The default check exits with
+status 1 for changed files. Review and apply exit with status 1 for merge
+conflicts. Errors exit with status 2.
 
 Tests run mostly against the pre-webpack source at the moment, but there are
 some spot checks for the webpack output.
@@ -152,8 +169,8 @@ some spot checks for the webpack output.
 This project only supports versions of Node that the Node team is [currently
 supporting](https://github.com/nodejs/Release#release-schedule).  Ava's
 [support statement](https://github.com/avajs/ava/blob/master/docs/support-statement.md)
-is what we will be using as well.  Currently, that means Node `20`+ is
-required.  Older versions of node may work, but issues will not be fixed for them.
+is what we will be using as well.  Currently, that means Node `22`+ is
+required.  Older versions of node may work, but issues may not be fixed for them.
 
 ## LICENSE
 
