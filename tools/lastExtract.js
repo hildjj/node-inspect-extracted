@@ -3,14 +3,14 @@
 // This file is generated from `node tools/check.js -u`
 // DO NOT MODIFY BY HAND
 module.exports = {
-  time: '2026-10-28T19:21:55.121Z',
+  time: '2026-12-28T20:45:53.085Z',
   files: [
     {
       name: 'eslint.config.mjs',
       local: 'eslint.config.mjs',
-      sha256: '2711c33f75395c392d2dbc9b3869a87aeba9afa48fa5b10ce320789c40960ef6',
-      mtime: '2026-10-09T18:42:02.646Z',
-      commit: '19779f121fbfe02166d32ba5ed0d67df03ddd982'
+      sha256: 'f6d190059c16e631ef0a3dcad8be497773ece29c62fe0d91abe23afc2fb6b1a0',
+      mtime: '2026-12-07T08:24:12.898Z',
+      commit: 'e68efadc33e2b6405a5da343521bef6f735db2f7'
     },
     {
       name: 'lib/internal/per_context/primordials.js',
@@ -22,9 +22,9 @@ module.exports = {
     {
       name: 'lib/internal/util/inspect.js',
       local: 'src/inspect.js',
-      mtime: '2026-10-09T18:42:02.679Z',
-      sha256: '55d054a4f96e664558a0271e2029a31da6e644edca9a224ce05a4de73b425ca9',
-      commit: '83a1697f1c5d125aa87ef3fd23a81e082b0f121b'
+      mtime: '2026-12-17T17:27:13.040Z',
+      sha256: 'f058b9ff5b30f0f358a84f9003b57833fa61cdd99efd7dadf6a159ba750f61b4',
+      commit: 'ae00f072b74d663dd3b2545ddd867f4884532e99'
     },
     {
       name: 'test/common/index.js',
@@ -43,9 +43,9 @@ module.exports = {
     {
       name: 'test/eslint.config_partial.mjs',
       local: 'test/eslint.config_partial.mjs',
-      sha256: '487b596e87502453add2ee3b8efdd8c633a6fd031ddf50bf230d88cd718ed3ae',
-      mtime: '2026-10-09T18:42:02.755Z',
-      commit: 'a1c29174e8c9137d46308c68787beb60fd25fa10'
+      sha256: '647e05ee6eb8adde9fe94c1c4420e654db936186512e5067050a5bf15a6829a7',
+      mtime: '2026-12-17T17:27:13.064Z',
+      commit: '24a50f64eaacb6a53b03ea5967b13efb0e0f8e95'
     },
     {
       name: 'test/parallel/test-primordials-apply.js',
@@ -99,9 +99,9 @@ module.exports = {
     {
       name: 'test/parallel/test-util-inspect.js',
       local: 'test/parallel/test-util-inspect.js',
-      sha256: '2c32fff4224e3b866fee275eccb846e203f7eec424ae4aac1cd8cde2fbd9a61d',
-      mtime: '2026-10-09T18:42:03.072Z',
-      commit: '83a1697f1c5d125aa87ef3fd23a81e082b0f121b'
+      sha256: '8b6f79b9eccb61dae6f9b59c2ff367fbfcede02d5e277734a08cb2a80049fa65',
+      mtime: '2026-12-17T17:27:13.100Z',
+      commit: 'ae00f072b74d663dd3b2545ddd867f4884532e99'
     },
     {
       name: 'tools/eslint-rules/alphabetize-errors.js',
@@ -294,16 +294,16 @@ module.exports = {
     {
       name: 'tools/eslint/eslint.config_utils.mjs',
       local: 'tools/eslint/eslint.config_utils.mjs',
-      sha256: '28636ccb592de234078d95db0bd992a2342cb92c16b07b7c0830eb19bf508de4',
-      mtime: '2026-02-28T22:28:00.269Z',
-      commit: '24795530bb1c3600f3558fcae86a3c72192a1eae'
+      sha256: 'b9bcb72d3d85229a894159ab73ba49373fdb8749b2807a8103313164d05009ed',
+      mtime: '2026-12-17T17:27:13.105Z',
+      commit: '29e810c2c069588f54f5df0bffd3e2564910898c'
     },
     {
       name: 'tools/eslint/package.json',
       local: 'tools/eslint/package.json',
-      sha256: 'f2e7e638cee93ee8b7a6c4093dbc99ce704095aef55f3b51625f9ea9bcb885ad',
-      mtime: '2026-10-28T16:34:09.858Z',
-      commit: '4760c2790477c9cf21939ae2aa2876992f115492'
+      sha256: '2fd49c0bc27b054bf2c65cb5c374b3ee0059db92fbbe7b676f4c684b2323a47d',
+      mtime: '2026-12-07T08:24:13.010Z',
+      commit: '73b47ca18c8b47f5a545d9c6ec7e009723600a67'
     },
     {
       name: 'typings/primordials.d.ts',

@@ -211,9 +211,8 @@ function pathToFileUrlHref(filepath) {
 
 function isURL(value) {
   // @hildjj: Maintain node 14 compat
-  // internalUrl ??= require('./internal/url');
   internalUrl = internalUrl || require('./internal/url');
-  return typeof value.href === 'string' && value instanceof internalUrl.URL;
+  return value instanceof internalUrl.URL && typeof value.href === 'string';
 }
 
 function removeInternalUrlContextSymbol(keys) {
@@ -267,9 +266,7 @@ const numberRegExp = /^(0|[1-9][0-9]*)$/;
 const coreModuleRegExp = /^ {4}at (?:[^/\\(]+ \(|)node:(.+):\d+:\d+\)?$/;
 
 const classRegExp = /^(\s+[^(]*?)\s*{/;
-// eslint-disable-next-line node-core/no-unescaped-regexp-dot
-const stripCommentsRegExp = /(\/\/.*?\n)|(\/\*(.|\n)*?\*\/)/g;
-
+const stripCommentsRegExp = /(\/\/[^\r\n\u2028\u2029]*(?:\r\n|[\r\n\u2028\u2029])|\/\*[\s\S]*?\*\/)/g;
 const kMinLineLength = 16;
 
 // Constants to map the iterator state.
@@ -1450,14 +1447,12 @@ function formatRaw(ctx, value, recurseTimes, typedArray) {
           const tempValue = { [extraKeys[i]]: value.buffer[extraKeys[i]] };
           formatted = formatExtraProperties(ctx, tempValue, recurseTimes, extraKeys[i], typedArray);
         }
-        ArrayPrototypePush(output, formatted);
+        output[output.length] = formatted;
       }
     }
     for (i = 0; i < keys.length; i++) {
-      ArrayPrototypePush(
-        output,
-        formatProperty(ctx, value, recurseTimes, keys[i], extrasType),
-      );
+      output[output.length] =
+        formatProperty(ctx, value, recurseTimes, keys[i], extrasType);
     }
     if (protoProps !== undefined) {
       ArrayPrototypePushApply(output, protoProps);
@@ -2429,11 +2424,11 @@ function formatSet(value, ctx, ignored, recurseTimes) {
   let i = 0;
   for (const v of value) {
     if (i >= maxLength) break;
-    ArrayPrototypePush(output, formatValue(ctx, v, recurseTimes));
+    output[output.length] = formatValue(ctx, v, recurseTimes);
     i++;
   }
   if (remaining > 0) {
-    ArrayPrototypePush(output, remainingText(remaining));
+    output[output.length] = remainingText(remaining);
   }
   ctx.indentationLvl -= 2;
   return output;
@@ -2448,14 +2443,12 @@ function formatMap(value, ctx, ignored, recurseTimes) {
   let i = 0;
   for (const { 0: k, 1: v } of value) {
     if (i >= maxLength) break;
-    ArrayPrototypePush(
-      output,
-      `${formatValue(ctx, k, recurseTimes)} => ${formatValue(ctx, v, recurseTimes)}`,
-    );
+    output[output.length] =
+      `${formatValue(ctx, k, recurseTimes)} => ${formatValue(ctx, v, recurseTimes)}`;
     i++;
   }
   if (remaining > 0) {
-    ArrayPrototypePush(output, remainingText(remaining));
+    output[output.length] = remainingText(remaining);
   }
   ctx.indentationLvl -= 2;
   return output;
