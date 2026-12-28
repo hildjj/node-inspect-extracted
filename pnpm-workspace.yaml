@@ -1,8 +1,4 @@
-auditConfig:
-  ignoreGhsas:
-    - GHSA-238p-pmpm-9mq7
-    - GHSA-vfj7-8cjw-p6xm
-    - GHSA-gcqx-w48m-w2h4
 overrides:
-  glob: 14.0.4
-  minimatch: 11.0.5
+  'micromark-extension-math@3.1.0>katex': ~0.18.2
+  glob: ~15.0.17
+  minimatch: ~11.0.28

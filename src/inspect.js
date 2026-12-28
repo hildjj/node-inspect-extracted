@@ -362,6 +362,7 @@ function getUserOptions(ctx, isCrossContext) {
  * in the best way possible given the different types.
  * @param {unknown} value The value to print out.
  * @param {object} opts Optional options object that alters the output.
+ * @returns {string} The formatted string.
  */
 /* Legacy: value, showHidden, depth, colors */
 function inspect(value, opts) {
